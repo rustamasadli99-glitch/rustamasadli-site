@@ -1,7 +1,7 @@
 export const SITE_JS = `(function () {
   var $ = function (s) { return document.querySelector(s); };
   var path = location.pathname;
-  document.querySelectorAll(".site-header nav a[href]").forEach(function (a) {
+  document.querySelectorAll(".site-header nav a[href]:not(.btn)").forEach(function (a) {
     var h = a.getAttribute("href");
     if (h && h !== "/" && h.charAt(0) === "/" && path.indexOf(h) === 0) a.setAttribute("aria-current", "page");
   });

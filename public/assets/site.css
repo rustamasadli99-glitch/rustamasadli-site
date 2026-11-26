@@ -374,3 +374,5 @@ form.card { background: var(--surface); border: 1px solid var(--line); border-ra
 .prose .roas-out output { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
 .prose .roas-out .roas-st { grid-column: 1 / -1; font-size: 1rem; font-weight: 700; color: var(--ink); }
 @media (max-width: 640px) { .prose .roas-calc { grid-template-columns: 1fr; } .prose .roas-out { grid-template-columns: 1fr; } .prose .roas-out output { font-size: 1.2rem; } }
+
+.nav a.btn-primary, .nav a.btn-primary[aria-current="page"] { color: var(--accent-ink); }
