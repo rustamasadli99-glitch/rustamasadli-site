@@ -288,7 +288,7 @@ ${s.footer_html || ""}
 }
 
 export function notFoundItem() {
-  return { type: "page", key: "404", path: "/404/", title: "Bu səhifə tapılmadı", meta_title: "Səhifə tapılmadı | Rüstəm Əsədli", meta_description: "Axtardığınız səhifə tapılmadı.", faq: [], data: {}, noindex: true };
+  return { type: "page", key: "404", path: "/404/", title: "Bu səhifə tapılmadı", meta_title: "Səhifə tapılmadı", meta_description: "Axtardığınız səhifə tapılmadı.", faq: [], data: {}, noindex: true };
 }
 export const notFoundMain = `<div data-view="404" class="active"><section class="svc-hero"><div class="wrap stack" style="gap:18px;max-width:640px">
   <p class="eyebrow">404</p><h1>Bu səhifə tapılmadı</h1>
