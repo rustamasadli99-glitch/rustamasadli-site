@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rustamasadli-site",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "rustamasadli-forms", "database_id": "d1d03b62-edf2-4346-98a9-870b2de00214" }
+  ],
+  // R2 is optional. Without it, uploaded images are stored in D1 (max 1.9 MB each).
+  // To use R2: enable it in the dashboard, create the bucket, then uncomment:
+  // "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "rustamasadli-media" }],
+  "observability": { "enabled": true }
+}

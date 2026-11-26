@@ -1,0 +1,10 @@
+{
+  "name": "rustamasadli-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:admin": "node scripts/build-admin.mjs",
+    "dev": "node test/dev-server.mjs",
+    "deploy": "wrangler deploy"
+  }
+}
