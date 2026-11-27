@@ -181,7 +181,7 @@ export function withToc(html, minHeadings = 3) {
   return i < 0 ? out : out.slice(0, i) + nav + "\n" + out.slice(i);
 }
 
-export function renderPost(s, item) {
+export async function renderPost(env, s, item) {
   const d = item.data;
   const updated = item.updated_at && item.updated_at > (item.published_at || "") ? item.updated_at : item.published_at;
   const faq = item.faq || [];
@@ -196,13 +196,27 @@ export function renderPost(s, item) {
     ${body}
     ${faq.length ? `<div class="faq">${faqHTML(faq)}</div>` : ""}
     ${cta ? `<div class="callout"><h3>${esc(cta.title)}</h3><p>${esc(cta.text)}</p><a class="btn btn-primary" href="${esc(cta.link || "/elaqe/")}">${esc(cta.button || "Əlaqə saxla")}</a></div>` : ""}
-  </div></div></article></div>`;
+  </div></div></article>${await relatedPosts(env, item)}</div>`;
+}
+
+async function relatedPosts(env, item) {
+  let posts = [];
+  try { posts = (await listItems(env, "post")).filter((p) => p.id !== item.id && p.path !== item.path); } catch { return ""; }
+  if (!posts.length) return "";
+  const cat = (item.data && item.data.category) || "";
+  const same = posts.filter((p) => (p.data.category || "") === cat);
+  const rest = posts.filter((p) => (p.data.category || "") !== cat);
+  const pick = [...same, ...rest].slice(0, 3);
+  return `<section class="block related-posts" aria-labelledby="related-h"><div class="wrap">
+    <div class="section-head"><h2 id="related-h">Oxşar yazılar</h2><a href="/bloq/">Bütün yazılar →</a></div>
+    <div class="posts">${pick.map(postCard).join("")}</div>
+  </div></section>`;
 }
 
 export async function renderMain(env, s, item) {
   if (item.type === "service") return `<div data-view="service" class="active"><div id="service-view">${await renderService(env, s, item)}</div></div>`;
   if (item.type === "case") return `<div data-view="case" class="active"><div id="case-view">${await renderCase(env, s, item)}</div></div>`;
-  if (item.type === "post") return renderPost(s, item);
+  if (item.type === "post") return renderPost(env, s, item);
   return `<div data-view="${esc(item.key || "page")}" class="active">${await fillTokens(env, s, item, item.body_html || "")}</div>`;
 }
 

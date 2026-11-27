@@ -2,6 +2,7 @@ import { json, normalizePath, nowISO, parseJSON, slugify } from "./util.js";
 import { hydrate } from "./db.js";
 import { checkPassword, issueCookie, clearCookie, isAuthed, tooManyAttempts, recordFail, hashPassword } from "./auth.js";
 import { renderMain, layout } from "./render.js";
+import { pingIndexNow } from "./indexnow.js";
 import { getSettings } from "./db.js";
 
 const TYPES = ["post", "service", "case", "page", "home"];
@@ -103,6 +104,7 @@ export async function adminApi(req, env, url) {
     const { results } = await q.all();
     return json(results.map((r) => ({ ...r, data: parseJSON(r.data, {}), issues: quickSeo(r) })));
   }
+  const ping = async (paths) => { try { const s = await getSettings(env); if (s.site_url) await pingIndexNow(env, s.site_url, paths); } catch {} };
   if (p === "/items" && m === "POST") {
     const b = await req.json();
     const it = cleanItem(b);
@@ -112,6 +114,7 @@ export async function adminApi(req, env, url) {
     const r = await env.DB.prepare(`INSERT INTO items (type, key, path, title, meta_title, meta_description, body_html, data, faq, focus_keyword, canonical, noindex, og_image, status, published_at, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`).bind(it.type, it.key, it.path, it.title, it.meta_title, it.meta_description, it.body_html,
       JSON.stringify(it.data), JSON.stringify(it.faq), it.focus_keyword, it.canonical, it.noindex, it.og_image, it.status, it.published_at, now, now).first();
+    if (it.status === "published" && !it.noindex) await ping([it.path]);
     return json({ ok: true, id: r.id });
   }
   let mm = p.match(/^\/items\/(\d+)(\/[a-z]+)?$/);
@@ -130,6 +133,7 @@ export async function adminApi(req, env, url) {
         .bind(it.type, it.key, it.path, it.title, it.meta_title, it.meta_description, it.body_html, JSON.stringify(it.data), JSON.stringify(it.faq), it.focus_keyword, it.canonical, it.noindex, it.og_image, it.status, it.published_at, nowISO(), id).run();
       let redirect = null;
       if (it.path !== row.path && row.status === "published") { await addRedirect(env, row.path, it.path, "URL dəyişdi"); redirect = row.path; }
+      if (it.status === "published" || row.status === "published") await ping([it.path, redirect]);
       return json({ ok: true, redirect });
     }
     if (!sub && m === "DELETE") {
@@ -138,6 +142,7 @@ export async function adminApi(req, env, url) {
       await env.DB.prepare("DELETE FROM items WHERE id = ?").bind(id).run();
       let redirect = null;
       if (row.status === "published" && url.searchParams.get("redirect") !== "0") { redirect = PARENT[row.type] || "/"; await addRedirect(env, row.path, redirect, "Səhifə silindi"); }
+      if (row.status === "published") await ping([row.path]);
       return json({ ok: true, redirect });
     }
     if (sub === "/duplicate" && m === "POST") {
