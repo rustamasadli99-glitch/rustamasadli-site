@@ -218,13 +218,26 @@ function jsonLd(s, item, url) {
     crumbs.push({ name: "Bloq", url: s.site_url + "/bloq/" }, { name: item.title, url });
     const a = { "@type": "BlogPosting", headline: item.title, description: item.meta_description, url, mainEntityOfPage: url, inLanguage: "az",
       datePublished: item.published_at, dateModified: item.updated_at || item.published_at, author: { "@id": s.site_url + "/#person" }, publisher: { "@id": s.site_url + "/#person" } };
-    const img = item.og_image || d.cover;
+    const img = item.og_image || d.cover || s.default_og_image;
     if (img) a.image = abs(s, img);
+    if (d.category) a.articleSection = d.category;
+    const words = stripTags(item.body_html || "").split(/\s+/).filter(Boolean).length;
+    if (words) a.wordCount = words;
+    if (item.focus_keyword) a.keywords = item.focus_keyword;
     graph.push(a);
   } else if (item.type === "case") {
     crumbs.push({ name: "Portfolio", url: s.site_url + "/portfolio/" }, { name: item.title, url });
-  } else if (item.path !== "/") {
+    const c = { "@type": "Article", headline: item.title, description: item.meta_description, url, mainEntityOfPage: url, inLanguage: "az",
+      datePublished: item.published_at, dateModified: item.updated_at || item.published_at, author: { "@id": s.site_url + "/#person" }, publisher: { "@id": s.site_url + "/#person" } };
+    if (d.sector) c.about = d.sector;
+    const cimg = item.og_image || (d.images && d.images[0] && d.images[0][0]) || s.default_og_image;
+    if (cimg) c.image = abs(s, cimg);
+    graph.push(c);
+  } else if (item.path === "/") {
+    graph.push({ "@type": "WebSite", "@id": s.site_url + "/#website", name: s.site_name || "Rüstəm Əsədli", alternateName: ["Rustam Asadli", "rustamasadli.az"], url: s.site_url + "/", inLanguage: "az", publisher: { "@id": s.site_url + "/#person" } });
+  } else {
     crumbs.push({ name: item.title, url });
+    if (item.path === "/haqqimda/") graph.push({ "@type": "ProfilePage", name: item.title, url, inLanguage: "az", dateModified: item.updated_at, mainEntity: { "@id": s.site_url + "/#person" } });
   }
   if (crumbs.length > 1) graph.push({ "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) });
   if ((item.faq || []).length) graph.push({ "@type": "FAQPage", mainEntity: item.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: stripTags(a) } })) });
