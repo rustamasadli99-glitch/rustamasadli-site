@@ -376,3 +376,5 @@ form.card { background: var(--surface); border: 1px solid var(--line); border-ra
 @media (max-width: 640px) { .prose .roas-calc { grid-template-columns: 1fr; } .prose .roas-out { grid-template-columns: 1fr; } .prose .roas-out output { font-size: 1.2rem; } }
 
 .nav a.btn-primary, .nav a.btn-primary[aria-current="page"] { color: var(--accent-ink); }
+
+.post[hidden] { display: none !important; }

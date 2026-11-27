@@ -20,7 +20,7 @@ export const SITE_JS = `(function () {
     filters.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
     var cat = b.dataset.cat;
     document.querySelectorAll("#blog-posts .post").forEach(function (p) {
-      var t = p.querySelector(".tag"); p.hidden = !(cat === "Hamısı" || (t && t.textContent.trim() === cat));
+      var t = p.querySelector(".tag"); var show = cat === "Hamısı" || (t && t.textContent.trim() === cat); p.hidden = !show; p.style.display = show ? "" : "none";
     });
   });
   var sel = $("#f-service"), q = new URLSearchParams(location.search).get("xidmet");
