@@ -378,3 +378,7 @@ form.card { background: var(--surface); border: 1px solid var(--line); border-ra
 .nav a.btn-primary, .nav a.btn-primary[aria-current="page"] { color: var(--accent-ink); }
 
 .post[hidden] { display: none !important; }
+.glossary{margin:18px 0;display:grid;grid-template-columns:220px 1fr;gap:10px 20px}
+.glossary dt{font-weight:700}
+.glossary dd{margin:0;color:var(--muted,#5B6478)}
+@media (max-width:620px){.glossary{grid-template-columns:1fr;gap:2px}.glossary dd{margin-bottom:10px}}
