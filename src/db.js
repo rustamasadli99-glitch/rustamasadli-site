@@ -42,11 +42,33 @@ export async function ensureDB(env, loadSeed) {
       if (!row.n && loadSeed) {
         const seed = await loadSeed();
         if (seed) await importSeed(env, seed);
+      } else if (loadSeed) {
+        await importOnce(env, loadSeed);
       }
     })().catch((e) => { ready = null; throw e; });
   }
   return ready;
 }
+
+// Seed items marked "import_once": true are added to D1 a single time (tracked in settings),
+// so long posts can ship via git. Deleting such a post in the admin later does not bring it back.
+async function importOnce(env, loadSeed) {
+  const ver = await env.DB.prepare("SELECT value FROM settings WHERE key = 'seed_once_version'").first();
+  const seed = await loadSeed();
+  if (!seed || String(seed.version || "") === (ver && ver.value)) return;
+  const once = (seed.items || []).filter((it) => it.import_once && it.key);
+  for (const it of once) {
+    const flag = "seed_once:" + it.key;
+    const done = await env.DB.prepare("SELECT 1 FROM settings WHERE key = ?").bind(flag).first();
+    if (done) continue;
+    await importSeed(env, { items: [it] });
+    await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").bind(flag, nowISO()).run();
+    importOnce.added.push(it.path);
+  }
+  await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('seed_once_version', ?)").bind(String(seed.version || "")).run();
+}
+importOnce.added = [];
+export const seedOnceAdded = () => importOnce.added.splice(0);
 
 export async function importSeed(env, seed) {
   const now = nowISO();

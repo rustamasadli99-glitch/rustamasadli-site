@@ -1,10 +1,10 @@
-import { ensureDB, getSettings, hydrate, LIVE } from "./db.js";
+import { ensureDB, getSettings, hydrate, LIVE, seedOnceAdded } from "./db.js";
 import { layout, renderMain, notFoundItem, notFoundMain } from "./render.js";
 import { sitemap, robots, llms } from "./seofiles.js";
 import { adminApi, adminPreview } from "./adminapi.js";
 import { ADMIN_HTML } from "./adminui.js";
 import { SITE_JS } from "./sitejs.js";
-import { indexNowKey, indexNowBootstrap } from "./indexnow.js";
+import { indexNowKey, indexNowBootstrap, pingIndexNow } from "./indexnow.js";
 import { json, normalizePath, nowISO } from "./util.js";
 
 const ASSET_RE = /^\/(img|logos|files|assets)\/|^\/(favicon\.svg|favicon-32\.png|apple-touch-icon\.png|seed\.json)$/;
@@ -78,6 +78,7 @@ export default {
       if (path === `/${key}.txt`) return new Response(key, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     }
     if (url.hostname === new URL(s.site_url).hostname) ctx.waitUntil(indexNowBootstrap(env, s.site_url).catch(() => {}));
+    { const added = seedOnceAdded(); if (added.length && url.hostname === new URL(s.site_url).hostname) ctx.waitUntil(pingIndexNow(env, s.site_url, added).catch(() => {})); }
     if (path === "/sitemap.xml") return sitemap(env, s);
     if (path === "/robots.txt") return robots(s);
     if (path === "/llms.txt") return llms(env, s);

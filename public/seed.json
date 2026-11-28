@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "settings": {
   "site_name": "Rüstəm Əsədli",
   "site_url": "https://rustamasadli.az",
@@ -1578,7 +1578,8 @@
     }
    },
    "og_image": "/img/bloq/marketinq-nedir-cover.jpg",
-   "published_at": "2026-11-29T00:00:00Z"
+   "published_at": "2026-11-28T23:15:00Z",
+   "import_once": true
   }
  ]
 }
