@@ -5,6 +5,17 @@ export const SITE_JS = `(function () {
     var h = a.getAttribute("href");
     if (h && h !== "/" && h.charAt(0) === "/" && path.indexOf(h) === 0) a.setAttribute("aria-current", "page");
   });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('.toc a[href^="#"], .prose a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+    if (!el) return;
+    e.preventDefault();
+    var smooth = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    var fix = function () { var t = el.getBoundingClientRect().top; if (Math.abs(t - 90) > 8) el.scrollIntoView({ behavior: "auto", block: "start" }); };
+    setTimeout(fix, 900); setTimeout(fix, 1800);
+  });
   var mail = (function () { var m = document.querySelector('a[href^="mailto:"]'); return m ? m.getAttribute("href").slice(7) : ""; })();
   var mb = $("#menu-btn"), nav = $("#nav");
   if (mb && nav) mb.addEventListener("click", function () { var o = nav.classList.toggle("open"); mb.setAttribute("aria-expanded", String(o)); });
