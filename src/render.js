@@ -304,7 +304,7 @@ ${status === 200 ? jsonLd(s, item, url) : ""}
 ${preview ? "" : tracking(s)}
 ${s.head_extra || ""}
 </head>
-<body>
+<body>${s.gtm_id ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${esc(s.gtm_id)}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ""}
 ${preview ? `<div style="position:sticky;top:0;z-index:99;background:#FFB020;color:#0E1726;text-align:center;padding:8px;font:600 14px system-ui">Önizləmə: bu versiya hələ yayımlanmayıb</div>` : ""}
 ${s.header_html || ""}
 <main id="main">${main}</main>

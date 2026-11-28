@@ -27,7 +27,7 @@ export async function pingIndexNow(env, siteUrl, paths) {
     const urlList = [...new Set(paths.filter(Boolean))].map((p) => (/^https?:/.test(p) ? p : base + p));
     if (!urlList.length) return { skipped: true };
     const key = await indexNowKey(env);
-    const r = await fetch("https://api.indexnow.org/indexnow", {
+    const r = await fetch("https://www.bing.com/indexnow", {
       method: "POST",
       headers: { "Content-Type": "application/json; charset=utf-8" },
       body: JSON.stringify({ host: new URL(base).host, key, keyLocation: `${base}/${key}.txt`, urlList }),
@@ -43,8 +43,8 @@ let booted = false;
 export async function indexNowBootstrap(env, siteUrl) {
   if (booted) return;
   booted = true;
-  if (await setting(env, "indexnow_bootstrapped")) return;
-  await setSetting(env, "indexnow_bootstrapped", new Date().toISOString());
+  if (await setting(env, "indexnow_bootstrapped_v2")) return;
+  await setSetting(env, "indexnow_bootstrapped_v2", new Date().toISOString());
   const { results } = await env.DB.prepare(`SELECT path FROM items WHERE (${LIVE}) AND noindex = 0`).all();
   const res = await pingIndexNow(env, siteUrl, results.map((r) => r.path));
   await setSetting(env, "indexnow_last", JSON.stringify({ at: new Date().toISOString(), ...res }));
