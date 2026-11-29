@@ -191,12 +191,21 @@ export async function renderPost(env, s, item) {
   <article class="article"><div class="wrap"><div class="prose">
     <nav class="breadcrumbs" aria-label="Naviqasiya yolu"><a href="/">Ana səhifə</a><span>/</span><a href="/bloq/">Bloq</a><span>/</span><span>${esc(d.category || "Bloq")}</span></nav>
     <h1>${esc(item.title)}</h1>
-    <div class="meta" style="margin:0 0 28px"><span class="tag">${esc(d.category || "Bloq")}</span><span>Rüstəm Əsədli</span><span>${readingMinutes(item.body_html)} dəq oxuma</span><span>Yenilənib: ${azDate(updated)}</span></div>
+    <div class="meta" style="margin:0 0 28px"><span class="tag">${esc(d.category || "Bloq")}</span><span><a href="/haqqimda/">Rüstəm Əsədli</a></span><span>${readingMinutes(item.body_html)} dəq oxuma</span><span>Yenilənib: ${azDate(updated)}</span></div>
     ${d.cover ? `<figure class="post-cover">${coverPicture(d, d.cover_alt || item.title, "", "(max-width: 760px) 100vw, 720px", true)}</figure>` : ""}
     ${body}
     ${faq.length ? `<div class="faq">${faqHTML(faq)}</div>` : ""}
     ${cta ? `<div class="callout"><h3>${esc(cta.title)}</h3><p>${esc(cta.text)}</p><a class="btn btn-primary" href="${esc(cta.link || "/elaqe/")}">${esc(cta.button || "Əlaqə saxla")}</a></div>` : ""}
+    ${authorBox(s)}
   </div></div></article>${await relatedPosts(env, item)}</div>`;
+}
+
+const AUTHOR_BIO = "Rəqəmsal marketinq sahəsində 5 ilə yaxın təcrübəm var və hazırda Endovia-da rəqəmsal marketinq komandasına rəhbərlik edirəm. Bizneslər üçün marketinq strategiyası hazırlayır, reklam, SEO, kontent və analitikanı satışa xidmət edən vahid sistem kimi qururam. Telekom, səhiyyə, təhsil, qida və e-ticarət sahələrində brendlərin böyüməsində iştirak etmişəm. Bu bloqda real layihələrdə sınaqdan keçirdiyim yanaşmaları paylaşıram.";
+
+function authorBox(s) {
+  const bio = s.author_bio || AUTHOR_BIO;
+  const role = s.author_role || "Rəqəmsal marketinq mütəxəssisi";
+  return `<aside class="author-box" aria-label="Müəllif haqqında"><picture><source srcset="/img/rustam-esedli-avatar.webp" type="image/webp"><img src="/img/rustam-esedli-avatar.jpg" alt="Rüstəm Əsədli" width="80" height="80" loading="lazy" decoding="async"></picture><div><p class="ab-name">Rüstəm Əsədli</p><p class="ab-role">${esc(role)}</p><p class="ab-text">${esc(bio)}</p><div class="ab-links"><a href="/haqqimda/">Haqqımda</a><a href="https://www.linkedin.com/in/rstmasadli99/" target="_blank" rel="noopener">LinkedIn</a></div></div></aside>`;
 }
 
 async function relatedPosts(env, item) {

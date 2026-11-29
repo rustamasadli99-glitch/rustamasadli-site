@@ -382,3 +382,11 @@ form.card { background: var(--surface); border: 1px solid var(--line); border-ra
 .glossary dt{font-weight:700}
 .glossary dd{margin:0;color:var(--muted,#5B6478)}
 @media (max-width:620px){.glossary{grid-template-columns:1fr;gap:2px}.glossary dd{margin-bottom:10px}}
+.author-box{display:flex;gap:18px;align-items:flex-start;margin:36px 0 8px;padding:22px;border:1px solid var(--line,#E3E6EE);border-radius:16px;background:var(--surface,#fff)}
+.author-box picture{flex:none;display:block;width:80px;height:80px}
+.author-box img{display:block;width:80px;height:80px;border-radius:50%;object-fit:cover}
+.prose .author-box p.ab-name{font-weight:800;font-size:18px;margin:0}
+.prose .author-box p.ab-role{color:var(--muted,#5B6478);font-size:14px;margin:2px 0 8px}
+.prose .author-box p.ab-text{margin:0 0 10px;font-size:15.5px;line-height:1.6}
+.author-box .ab-links{display:flex;gap:16px;font-size:14.5px;font-weight:600}
+@media (max-width:620px){.author-box{flex-direction:column;padding:18px}}
