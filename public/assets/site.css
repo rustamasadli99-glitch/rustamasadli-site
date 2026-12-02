@@ -482,3 +482,18 @@ form.card { background: var(--surface); border: 1px solid var(--line); border-ra
 @keyframes qrShine{0%{left:-60%}35%,100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.qr-perks li{animation:none;opacity:1;transform:none}.qr-perks li.free::after{display:none}}
 @media (max-width:520px){.qr-perks{gap:8px}.qr-perks li{font-size:.8rem;padding:6px 11px 6px 6px;gap:6px}.qr-perks li span{min-width:24px;height:24px;font-size:.75rem}}
+
+/* Mobil responsivlik düzəlişləri */
+html, body { max-width: 100%; overflow-x: clip; }
+img, svg, video, iframe, canvas { max-width: 100%; }
+.foot-grid > *, .facts-grid > *, [class*="grid"] > * { min-width: 0; }
+.foot-grid a, .facts-grid b, .facts-grid span, .prose, .prose a, h1, h2, h3 { overflow-wrap: anywhere; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; }
+.prose pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 420px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .foot-grid > :first-child, .foot-grid > :last-child { grid-column: 1 / -1; }
+  .foot-grid a[href^="tel"] { white-space: nowrap; }
+  .facts-grid { grid-template-columns: 1fr; gap: 12px; }
+  .facts-grid b { font-size: 1.15rem; }
+}
