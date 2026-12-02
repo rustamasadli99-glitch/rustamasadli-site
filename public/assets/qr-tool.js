@@ -1317,6 +1317,13 @@ return {QRCode:req('index'),ECL:req('QRErrorCorrectLevel')};})();/* QR kod gener
         v.push("END:VCARD");
         return v.join("\n");
       }
+      case "maps": {
+        var m = val("maps_q");
+        if (!m) return "";
+        if (/^https?:\/\//i.test(m)) return m;
+        if (/^-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?$/.test(m)) return "https://www.google.com/maps?q=" + m.replace(/\s+/g, "");
+        return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(m);
+      }
       case "tel": {
         var p = val("tel").replace(/[^\d+]/g, "");
         return p ? "tel:" + p : "";
@@ -1441,4 +1448,79 @@ return {QRCode:req('index'),ECL:req('QRErrorCorrectLevel')};})();/* QR kod gener
   root.addEventListener("input", schedule);
   root.addEventListener("change", schedule);
   update();
+})();
+/* Hero animation: a QR code that assembles itself, gets scanned, then turns into the next example. */
+(function () {
+  "use strict";
+  var cv = document.getElementById("qr-hero-canvas");
+  if (!cv || cv.getAttribute("data-ready") || typeof QRLib === "undefined") return;
+  cv.setAttribute("data-ready", "1");
+  var label = document.getElementById("qr-hero-label");
+  var ctx = cv.getContext("2d");
+  var samples = [
+    ["Sayt linki", "https://rustamasadli.az"],
+    ["WhatsApp", "https://wa.me/994554831399?text=Salam"],
+    ["Wi-Fi", "WIFI:T:WPA;S:Kofeshop;P:qonaq2026;;"],
+    ["Google Maps", "https://www.google.com/maps/search/?api=1&query=Baku"],
+    ["Vizit kartı", "BEGIN:VCARD\nVERSION:3.0\nFN:Rustam Asadli\nTEL:+994554831399\nEND:VCARD"]
+  ];
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var idx = 0, q, cells, order, n, start = 0, visible = true, raf = 0;
+  var BUILD = 1400, SCAN = 1500, HOLD = 700, FADE = 450, CYCLE = BUILD + SCAN + HOLD + FADE;
+  var S = 300, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = S * dpr; cv.height = S * dpr; ctx.scale(dpr, dpr);
+
+  function prep() {
+    q = new QRLib.QRCode(-1, QRLib.ECL.M);
+    q.addData(unescape(encodeURIComponent(samples[idx][1])));
+    q.make();
+    n = q.getModuleCount();
+    cells = [];
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) cells.push([r, c]);
+    order = cells.map(function (x, i) { var fr = (x[0] < 8 && x[1] < 8) || (x[0] < 8 && x[1] >= n - 8) || (x[0] >= n - 8 && x[1] < 8); return [fr ? Math.random() * 0.25 : 0.15 + Math.random() * 0.85, i]; });
+    if (label) { label.textContent = samples[idx][0]; label.classList.remove("show"); void label.offsetWidth; label.classList.add("show"); }
+  }
+
+  function frame(t) {
+    raf = 0;
+    if (!visible) return;
+    if (!start) start = t;
+    var e = t - start;
+    if (e >= CYCLE) { idx = (idx + 1) % samples.length; prep(); start = t; e = 0; }
+    var m = 4, total = n + m * 2, sc = S / total;
+    ctx.clearRect(0, 0, S, S);
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S, S);
+    var p = Math.min(1, e / BUILD), alpha = e > CYCLE - FADE ? Math.max(0, (CYCLE - e) / FADE) : 1;
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = "#0E1726";
+    for (var i = 0; i < order.length; i++) {
+      var k = order[i][0];
+      if (k > p) continue;
+      var grow = Math.min(1, (p - k) / 0.12), cell = cells[order[i][1]], sz = sc * (0.4 + 0.6 * grow), off = (sc - sz) / 2;
+      ctx.fillRect((cell[1] + m) * sc + off, (cell[0] + m) * sc + off, sz + 0.5, sz + 0.5);
+    }
+    if (e > BUILD && e < BUILD + SCAN) {
+      var y = ((e - BUILD) / SCAN) * S;
+      var g = ctx.createLinearGradient(0, y - 40, 0, y);
+      g.addColorStop(0, "rgba(31,75,255,0)"); g.addColorStop(1, "rgba(31,75,255,.28)");
+      ctx.fillStyle = g; ctx.fillRect(0, y - 40, S, 40);
+      ctx.fillStyle = "#1F4BFF"; ctx.fillRect(0, y - 2, S, 3);
+    }
+    if (e >= BUILD + SCAN && e < CYCLE - FADE) cv.parentNode.classList.add("ok"); else cv.parentNode.classList.remove("ok");
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(frame);
+  }
+
+  function staticDraw() {
+    var m = 4, total = n + m * 2, sc = S / total;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, S, S); ctx.fillStyle = "#0E1726";
+    cells.forEach(function (c) { ctx.fillRect((c[1] + m) * sc, (c[0] + m) * sc, sc + 0.5, sc + 0.5); });
+  }
+
+  prep();
+  if (reduce) { staticDraw(); return; }
+  function go() { if (visible && !raf && !document.hidden) raf = requestAnimationFrame(frame); }
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) { start = 0; go(); } }).observe(cv);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { start = 0; go(); } });
+  go();
 })();
