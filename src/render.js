@@ -258,6 +258,9 @@ function jsonLd(s, item, url) {
     graph.push(c);
   } else if (item.path === "/") {
     graph.push({ "@type": "WebSite", "@id": s.site_url + "/#website", name: s.site_name || "Rüstəm Əsədli", alternateName: ["Rustam Asadli", "rustamasadli.az"], url: s.site_url + "/", inLanguage: "az", publisher: { "@id": s.site_url + "/#person" } });
+  } else if (item.path.indexOf("/aletler/") === 0 && item.path !== "/aletler/") {
+    crumbs.push({ name: "Alətlər", url: s.site_url + "/aletler/" }, { name: d.name || item.title, url });
+    graph.push({ "@type": "WebApplication", name: d.name || item.title, description: item.meta_description, url, inLanguage: "az", applicationCategory: d.app_category || "UtilitiesApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "AZN" }, author: { "@id": s.site_url + "/#person" } });
   } else {
     crumbs.push({ name: item.title, url });
     if (item.path === "/haqqimda/") graph.push({ "@type": "ProfilePage", name: item.title, url, inLanguage: "az", dateModified: item.updated_at, mainEntity: { "@id": s.site_url + "/#person" } });

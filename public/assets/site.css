@@ -407,3 +407,44 @@ form.card { background: var(--surface); border: 1px solid var(--line); border-ra
 @media (max-width:620px){.swot-grid{grid-template-columns:1fr}}
 @media screen{#swot-print{display:none}}
 @media print{body.print-swot>*:not(#swot-print){display:none!important}#swot-print{border:0;margin:0}#swot-print .swot-actions{display:none!important}#swot-print [data-ph]:empty:before{content:none}#swot-print .swot-cell{min-height:300px}}
+
+.tool-hero{padding-bottom:28px}
+.tool-hero .breadcrumbs{margin-bottom:22px}
+.tool-section{padding:0 0 40px}
+.qr-tool{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;background:var(--surface,#fff);border:1px solid var(--line,#E3E6EE);border-radius:22px;padding:28px;box-shadow:0 20px 50px rgba(14,23,38,.06)}
+.qr-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.qr-tabs button{border:1px solid var(--line,#E3E6EE);background:#fff;border-radius:999px;padding:8px 15px;font:600 .92rem var(--font-body,inherit);cursor:pointer;color:var(--ink,#0E1726)}
+.qr-tabs button:hover{border-color:var(--accent,#1F4BFF)}
+.qr-tabs button.on{background:var(--accent,#1F4BFF);border-color:var(--accent,#1F4BFF);color:#fff}
+.qr-fields,.qr-opts{display:flex;flex-direction:column;gap:14px}
+.qr-fields[hidden]{display:none}
+.qr-tool label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.9rem;min-width:0}
+.qr-tool input[type=text],.qr-tool input[type=url],.qr-tool input[type=tel],.qr-tool input[type=email],.qr-tool textarea,.qr-tool select{width:100%;border:1px solid #D6DAE5;border-radius:12px;padding:11px 13px;font:400 1rem var(--font-body,inherit);background:#fff;color:var(--ink,#0E1726);outline:none}
+.qr-tool input:focus,.qr-tool textarea:focus,.qr-tool select:focus{border-color:var(--accent,#1F4BFF);box-shadow:0 0 0 3px rgba(31,75,255,.12)}
+.qr-tool input:disabled{background:#F4F5F8}
+.qr-tool textarea{resize:vertical}
+.qr-tool input[type=color]{width:100%;height:44px;border:1px solid #D6DAE5;border-radius:12px;padding:4px;background:#fff;cursor:pointer}
+.qr-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.qr-check{flex-direction:row!important;align-items:center;gap:8px!important;padding-bottom:12px}
+.qr-opts{margin-top:22px;padding-top:20px;border-top:1px solid var(--line,#E3E6EE)}
+.qr-opts-title{font-weight:800;margin:0}
+.qr-preview{display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:96px}
+.qr-canvas-wrap{width:100%;max-width:340px;aspect-ratio:1;background:#F4F5F8;border-radius:18px;display:grid;place-items:center;padding:16px}
+.qr-canvas-wrap canvas{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;transition:opacity .2s}
+.qr-canvas-wrap.is-sample canvas{opacity:.18}
+.qr-msg{margin:0;font-size:.92rem;text-align:center;color:var(--muted,#5B6478);min-height:2.6em;max-width:340px}
+.qr-msg.ok{color:#12A150}.qr-msg.warn{color:#B86E00}.qr-msg.err{color:#D93025}
+.qr-dl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.qr-dl .btn:disabled{opacity:.45;cursor:not-allowed}
+.qr-note{margin:0;font-size:.82rem;color:var(--muted,#5B6478);text-align:center;max-width:340px}
+.tool-content{padding:20px 0 60px}
+.tool-content .prose{max-width:760px;margin:0 auto}
+@media (max-width:900px){.qr-tool{grid-template-columns:1fr;padding:18px;gap:18px}.qr-preview{position:static;order:-1;gap:10px}.qr-canvas-wrap{max-width:180px;padding:10px;border-radius:14px}.qr-msg{min-height:0;font-size:.85rem}.qr-note{display:none}.qr-dl .btn{padding:10px 16px}}
+@media (max-width:520px){.qr-row{grid-template-columns:1fr}}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;padding-bottom:60px}
+.tool-card{display:flex;flex-direction:column;gap:10px;padding:24px;border:1px solid var(--line,#E3E6EE);border-radius:18px;background:var(--surface,#fff);color:var(--ink,#0E1726);text-decoration:none;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tool-card:hover{border-color:var(--accent,#1F4BFF);transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,23,38,.08)}
+.tool-card b{font:800 1.12rem var(--font-display,inherit)}
+.tool-card span{color:var(--muted,#5B6478);font-size:.95rem;line-height:1.55}
+.tool-card .tool-ic{width:46px;height:46px;border-radius:13px;background:var(--accent,#1F4BFF);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:800}
+.tool-card em{margin-top:auto;font-style:normal;font-weight:700;color:var(--accent,#1F4BFF)}
