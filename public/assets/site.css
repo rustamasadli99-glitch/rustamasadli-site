@@ -497,3 +497,26 @@ img, svg, video, iframe, canvas { max-width: 100%; }
   .facts-grid { grid-template-columns: 1fr; gap: 12px; }
   .facts-grid b { font-size: 1.15rem; }
 }
+
+/* QR elan zolağı */
+.qr-bar{background:#0E1726;color:#fff;font-size:.9rem;position:relative;z-index:21;overflow:hidden}
+.qr-bar::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(31,75,255,.35) 50%,transparent 70%);transform:translateX(-100%);animation:qrBarSweep 6s ease-in-out 1.2s infinite;pointer-events:none}
+.qr-bar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;position:relative}
+.qr-bar-link{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex-wrap:nowrap;min-width:0}
+.qr-bar-link:hover .qr-bar-cta{background:#fff;color:#0E1726}
+.qr-bar-ico{display:grid;grid-template-columns:repeat(3,6px);gap:2px;padding:4px;background:#fff;border-radius:5px;flex:none}
+.qr-bar-ico i{width:6px;height:6px;background:#0E1726;border-radius:1px;animation:qrBarDot 2.4s ease-in-out infinite}
+.qr-bar-ico i:nth-child(2){animation-delay:.3s}.qr-bar-ico i:nth-child(4){animation-delay:.6s}.qr-bar-ico i:nth-child(5){animation-delay:.15s}.qr-bar-ico i:nth-child(6){animation-delay:.9s}.qr-bar-ico i:nth-child(8){animation-delay:.45s}
+.qr-bar-ico i:nth-child(1),.qr-bar-ico i:nth-child(3),.qr-bar-ico i:nth-child(7),.qr-bar-ico i:nth-child(9){animation:none}
+.qr-bar-new{background:#12A150;color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;flex:none}
+.qr-bar-txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D1E3}.qr-bar-txt b{color:#fff}
+.qr-bar-cta{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-weight:700;flex:none;transition:.2s}
+.qr-bar-x{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;color:#8792AB;font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 8px}
+.qr-bar-x:hover{color:#fff}
+@keyframes qrBarSweep{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes qrBarDot{0%,100%{opacity:1}50%{opacity:.15}}
+.qr-bar-m{display:none}
+@media (max-width:760px){.qr-bar-d{display:none}.qr-bar-m{display:inline}.qr-bar .wrap{justify-content:flex-start;padding-right:40px}.qr-bar{font-size:.85rem}}
+@media (max-width:400px){.qr-bar-new{display:none}}
+@media (max-width:345px){.qr-bar-ico{display:none}}
+@media (prefers-reduced-motion:reduce){.qr-bar::before,.qr-bar-ico i{animation:none}}

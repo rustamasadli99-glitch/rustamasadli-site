@@ -48,4 +48,14 @@ export const SITE_JS = `(function () {
       .catch(function () { ok.textContent = "Göndərmək alınmadı. Zəhmət olmasa e-poçt və ya WhatsApp ilə əlaqə saxlayın."; })
       .finally(function () { ok.classList.add("show"); btn.disabled = false; });
   });
+
+  /* QR elan zolağı */
+  var bar = document.getElementById("qr-bar");
+  if (bar) {
+    var KEY = "qrbar_closed", closed = false;
+    try { var t = +localStorage.getItem(KEY); closed = !!t && (Date.now() - t < 7 * 864e5); } catch (e) {}
+    bar.hidden = closed;
+    bar.querySelector(".qr-bar-x").addEventListener("click", function () { bar.hidden = true; try { localStorage.setItem(KEY, Date.now()); } catch (e) {} });
+    bar.querySelector(".qr-bar-link").addEventListener("click", function () { (window.dataLayer = window.dataLayer || []).push({ event: "qr_bar_click" }); });
+  }
 })();`;

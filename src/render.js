@@ -278,6 +278,8 @@ function tracking(s) {
   return h;
 }
 
+const QR_BAR = "<div class=\"qr-bar\" id=\"qr-bar\" hidden>\n  <div class=\"wrap\">\n    <a class=\"qr-bar-link\" href=\"/aletler/qr-kod-generator/\">\n      <span class=\"qr-bar-ico\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>\n      <span class=\"qr-bar-new\">Yeni</span>\n      <span class=\"qr-bar-txt\"><span class=\"qr-bar-d\">Saytımızda <b>pulsuz QR kod</b> yarada bilərsiniz</span><span class=\"qr-bar-m\"><b>Pulsuz QR kod</b> generator</span></span>\n      <span class=\"qr-bar-cta\"><span class=\"qr-bar-d\">QR kod yarat</span><span class=\"qr-bar-m\">Yarat</span></span>\n    </a>\n    <button class=\"qr-bar-x\" type=\"button\" aria-label=\"Bağla\">×</button>\n  </div>\n</div>";
+
 export function layout(s, item, main, { status = 200, preview = false } = {}) {
   const url = s.site_url + item.path;
   const title = item.meta_title || item.title || s.site_name;
@@ -310,7 +312,7 @@ ${s.google_verification ? `<meta name="google-site-verification" content="${esc(
 ${s.bing_verification ? `<meta name="msvalidate.01" content="${esc(s.bing_verification)}">` : ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS}
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 ${s.person_jsonld ? `<script type="application/ld+json">${s.person_jsonld}</script>` : ""}
 ${status === 200 ? jsonLd(s, item, url) : ""}
 ${preview ? "" : tracking(s)}
@@ -318,6 +320,7 @@ ${s.head_extra || ""}
 </head>
 <body>${s.gtm_id ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${esc(s.gtm_id)}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : ""}
 ${preview ? `<div style="position:sticky;top:0;z-index:99;background:#FFB020;color:#0E1726;text-align:center;padding:8px;font:600 14px system-ui">Önizləmə: bu versiya hələ yayımlanmayıb</div>` : ""}
+${item.path === "/aletler/qr-kod-generator/" || status !== 200 ? "" : QR_BAR}
 ${s.header_html || ""}
 <main id="main">${main}</main>
 ${s.footer_html || ""}
