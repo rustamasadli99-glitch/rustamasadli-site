@@ -312,7 +312,7 @@ ${s.google_verification ? `<meta name="google-site-verification" content="${esc(
 ${s.bing_verification ? `<meta name="msvalidate.01" content="${esc(s.bing_verification)}">` : ""}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 ${s.person_jsonld ? `<script type="application/ld+json">${s.person_jsonld}</script>` : ""}
 ${status === 200 ? jsonLd(s, item, url) : ""}
 ${preview ? "" : tracking(s)}
@@ -324,7 +324,7 @@ ${item.path === "/aletler/qr-kod-generator/" || status !== 200 ? "" : QR_BAR}
 ${s.header_html || ""}
 <main id="main">${main}</main>
 ${s.footer_html || ""}
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=7" defer></script>
 </body>
 </html>`;
 }
