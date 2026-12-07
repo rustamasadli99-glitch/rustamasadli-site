@@ -551,3 +551,47 @@ img, svg, video, iframe, canvas { max-width: 100%; }
 :root[data-theme="dark"] .swot-title { border-bottom-color: var(--line); }
 :root[data-theme="dark"] .qr-canvas-wrap { background: #1B2540; }
 :root[data-theme="dark"] .qr-bar { background: #16213D; border-bottom: 1px solid var(--line); }
+
+/* SMART məqsəd yazısı */
+.smart-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0}
+.smart-strip div{border:1px solid var(--line,#E3E6EE);border-radius:14px;padding:16px 12px;text-align:center;background:var(--surface,#fff)}
+.smart-strip b{display:block;font:800 34px/1 var(--font-display,inherit);color:var(--accent,#1F4BFF)}
+.smart-strip span{display:block;font-size:13.5px;font-weight:600;margin-top:8px;color:var(--muted,#5B6478)}
+.smart-strip div.on{background:#1F4BFF;border-color:#1F4BFF}.smart-strip div.on b,.smart-strip div.on span{color:#fff}
+@media (max-width:560px){.smart-strip{gap:6px}.smart-strip div{padding:12px 4px}.smart-strip b{font-size:26px}.smart-strip span{font-size:11px}}
+.smart-tpl{margin:22px 0;padding:22px;border:1px solid var(--line,#E3E6EE);border-radius:18px;background:var(--surface,#fff)}
+.smart-badges{display:flex;gap:8px;margin-bottom:16px}
+.smart-badges span{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 20px var(--font-display,inherit);border:1px solid var(--line,#E3E6EE);color:var(--muted,#5B6478);transition:.25s}
+.smart-badges span.ok{background:#12A150;border-color:#12A150;color:#fff;transform:translateY(-2px)}
+.smart-fields{display:grid;grid-template-columns:repeat(6,1fr);gap:12px 14px}
+.smart-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;min-width:0;grid-column:span 3}
+.smart-fields label b{font-size:14px}
+.smart-fields .full{grid-column:1/-1}
+.smart-fields .third{grid-column:span 2}
+.smart-fields input{font:inherit;font-size:15.5px;padding:11px 13px;border:1px solid #D6DAE5;border-radius:12px;background:#fff;color:var(--ink,#0E1726);width:100%;box-sizing:border-box;outline:none}
+.smart-fields input:focus{border-color:#1F4BFF;box-shadow:0 0 0 3px rgba(31,75,255,.15)}
+.smart-out{margin-top:18px;border-radius:14px;padding:16px 18px;background:#EEF2FF;border:1px solid #C9D4FF}
+.smart-out span{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1F4BFF;margin-bottom:6px}
+.smart-out p{margin:0;font-weight:600;font-size:16.5px;line-height:1.55}
+.smart-out p.empty{color:var(--muted,#5B6478);font-weight:500}
+@media (max-width:620px){.smart-fields{grid-template-columns:1fr 1fr}.smart-fields label{grid-column:1/-1}.smart-fields .third.num{grid-column:span 1}}
+@media screen{#smart-print{display:none}}
+@media print{body.print-smart>*:not(#smart-print){display:none!important}#smart-print{border:0;margin:0}#smart-print .swot-actions{display:none!important}#smart-print input{border-color:#ccc}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .smart-fields input{background:var(--bg);border-color:var(--line);color:var(--ink)}:root:not([data-theme="light"]) .smart-out{background:var(--accent-soft,#16213D);border-color:#33427A}:root:not([data-theme="light"]) .smart-out span{color:#7A93FF}}
+:root[data-theme="dark"] .smart-fields input{background:var(--bg);border-color:var(--line);color:var(--ink)}
+:root[data-theme="dark"] .smart-out{background:var(--accent-soft,#16213D);border-color:#33427A}
+:root[data-theme="dark"] .smart-out span{color:#7A93FF}
+
+
+/* Cədvəllərdə sözlər bölünməsin, mobil üçün sətirli görünüş */
+.prose table th,.prose table td{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:620px){
+  .prose table.tbl-stack thead{display:none}
+  .prose table.tbl-stack,.prose table.tbl-stack tbody,.prose table.tbl-stack tr,.prose table.tbl-stack td{display:block;width:100%;min-width:0;box-sizing:border-box;white-space:normal}
+  .prose table.tbl-stack tr{padding:12px 14px;border-bottom:1px solid var(--line,#E3E6EE)}
+  .prose table.tbl-stack tr:last-child{border-bottom:0}
+  .prose table.tbl-stack td{border:0;padding:3px 0}
+  .prose table.tbl-stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5B6478);margin-bottom:1px}
+  .prose table.tbl-stack td:first-child{font-size:1.4rem;color:var(--accent,#1F4BFF)}
+  .prose table.tbl-stack td:first-child::before{display:none}
+}

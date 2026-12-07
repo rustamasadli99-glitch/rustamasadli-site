@@ -58,4 +58,36 @@ export const SITE_JS = `(function () {
     bar.querySelector(".qr-bar-x").addEventListener("click", function () { bar.hidden = true; try { localStorage.setItem(KEY, Date.now()); } catch (e) {} });
     bar.querySelector(".qr-bar-link").addEventListener("click", function () { (window.dataLayer = window.dataLayer || []).push({ event: "qr_bar_click" }); });
   }
+
+/* SMART məqsəd şablonu */
+(function(){
+  var box=document.getElementById("smart-sablon"); if(!box) return;
+  var out=document.getElementById("smart-result");
+  function v(k){var e=box.querySelector('[data-f="'+k+'"]');return e?e.value.trim():"";}
+  function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+  function upd(){
+    var s=v("s"),m=v("m"),m1=v("m1"),m2=v("m2"),a=v("a"),r=v("r"),t=v("t"),o=v("o");
+    var ok={s:!!s,m:!!(m&&m2),a:!!a,r:!!r,t:!!t};
+    box.querySelectorAll(".smart-badges span").forEach(function(b){b.classList.toggle("ok",ok[b.dataset.k]);});
+    var parts=[];
+    var first=(t?t+" tarixinə qədər ":"")+(s||"");
+    if(first.trim()) parts.push(cap(first.trim())+".");
+    if(m&&m2) parts.push(cap(m)+(m1?" indiki "+m1+" səviyyəsindən":"")+" "+m2+" səviyyəsinə qalxmalıdır.");
+    if(a) parts.push("Bunun üçün "+a+" ayrılır.");
+    if(r) parts.push("Bu məqsəd vacibdir, çünki "+r+".");
+    if(o) parts.push("Məqsədə "+o+" cavabdehdir.");
+    if(parts.length){out.textContent=parts.join(" ").split("..").join(".");out.classList.remove("empty");}
+    else{out.textContent="Xanaları doldurduqca məqsədiniz burada yaranacaq.";out.classList.add("empty");}
+  }
+  box.addEventListener("input",upd); upd();
+  document.getElementById("smart-clear").addEventListener("click",function(){box.querySelectorAll("input").forEach(function(i){i.value="";});upd();});
+  document.getElementById("smart-pdf").addEventListener("click",function(){
+    var t=box.cloneNode(true); t.id="smart-print";
+    t.querySelectorAll("input").forEach(function(i,n){i.setAttribute("value",box.querySelectorAll("input")[n].value);});
+    document.body.appendChild(t); document.body.classList.add("print-smart"); window.print();
+    setTimeout(function(){t.remove();document.body.classList.remove("print-smart");},800);
+  });
+})();
+
+
 })();`;
