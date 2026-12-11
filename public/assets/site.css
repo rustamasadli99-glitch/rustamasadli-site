@@ -605,5 +605,6 @@ img, svg, video, iframe, canvas { max-width: 100%; }
 .kn-step.s1 .kn-bar{background:#1F4BFF;margin:0}
 .kn-step.s2 .kn-bar{background:#4466FF;margin:0 7%}
 .kn-step.s3 .kn-bar{background:#7A93FF;margin:0 14%}
+.kn-step.s4 .kn-bar{background:#A3B4FF;margin:0 21%;color:#0E1726}
 .kn-step p{margin:0;font-size:15.5px;line-height:1.5}
 @media (max-width:620px){.kn-step{grid-template-columns:1fr;gap:6px}.kn-bar{height:54px}.kn-step p{font-size:14.5px;padding:0 4px 8px}}
