@@ -65,6 +65,22 @@ async function importOnce(env, loadSeed) {
     await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").bind(flag, nowISO()).run();
     importOnce.added.push(it.path);
   }
+  // Seed items with "update_once": "<tag>" overwrite the live post a single time per tag
+  // (title, meta, body, data, faq). The previous row is kept in revisions.
+  const upd = (seed.items || []).filter((it) => it.update_once && it.path);
+  for (const it of upd) {
+    const flag = "seed_upd:" + it.path + ":" + it.update_once;
+    const done = await env.DB.prepare("SELECT 1 FROM settings WHERE key = ?").bind(flag).first();
+    if (done) continue;
+    const row = await env.DB.prepare("SELECT * FROM items WHERE path = ?").bind(it.path).first();
+    if (row) {
+      await env.DB.prepare("INSERT INTO revisions (item_id, snapshot, note, created_at) VALUES (?, ?, ?, ?)").bind(row.id, JSON.stringify(row), "seed update " + it.update_once, nowISO()).run();
+      await env.DB.prepare("UPDATE items SET title = ?, meta_title = ?, meta_description = ?, body_html = ?, data = ?, faq = ?, updated_at = ? WHERE id = ?").bind(
+        it.title || row.title, it.meta_title || row.meta_title, it.meta_description || row.meta_description, it.body_html || row.body_html,
+        JSON.stringify(it.data || {}), JSON.stringify(it.faq || []), nowISO(), row.id).run();
+    }
+    await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)").bind(flag, nowISO()).run();
+  }
   await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('seed_once_version', ?)").bind(String(seed.version || "")).run();
 }
 importOnce.added = [];
