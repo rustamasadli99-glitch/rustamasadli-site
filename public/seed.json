@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "settings": {
   "site_name": "Rüstəm Əsədli",
   "site_url": "https://rustamasadli.az",
@@ -139,12 +139,38 @@
    "key": "xidmetler",
    "path": "/xidmetler/",
    "title": "Rəqəmsal marketinq xidmətləri",
-   "meta_title": "Xidmətlər",
+   "meta_title": "Rəqəmsal marketinq xidmətləri: SMM, SEO və Google reklam",
    "meta_description": "SMM xidməti, SEO xidməti, rəqəmsal marketinq xidməti və Google reklam xidməti. Hər xidmətin tərkibi, kimlər üçün olduğu və qiymətin necə müəyyən olunduğu.",
-   "body_html": "<section class=\"svc-hero\">\n<div class=\"wrap\">\n<p class=\"eyebrow\">Xidmətlər</p>\n<h1 style=\"margin-top:14px\">Rəqəmsal marketinq xidmətləri</h1>\n<p class=\"lead\">Dörd istiqamətdə işləyirəm. Ehtiyacınız aydın deyilsə, konsultasiyada birlikdə müəyyən edərik.</p>\n</div>\n</section>\n<section class=\"block\" style=\"padding-top:0\">\n<div class=\"wrap\"><div class=\"rows\" id=\"svc-rows\">{{svc-rows}}</div></div>\n</section>",
+   "body_html": "<section class=\"svc-hero\">\n<div class=\"wrap\">\n<p class=\"eyebrow\">Xidmətlər</p>\n<h1 style=\"margin-top:14px\">Rəqəmsal marketinq xidmətləri</h1>\n<p class=\"lead\">SMM, SEO, Google reklamı və ümumi marketinq strategiyası üzrə işləyirəm. Məqsədim biznesinizə real müraciət və satış gətirən kanalı tapmaq və nəticəni sizə rəqəmlərlə göstərməkdir.</p>\n<p class=\"lead\" style=\"margin-top:12px\">Hansı xidmətin lazım olduğunu bilmirsinizsə, aşağıdakı cədvələ baxın və ya pulsuz konsultasiyada birlikdə müəyyən edək.</p>\n<div class=\"actions\"><a class=\"btn btn-primary\" href=\"/elaqe/\">Pulsuz konsultasiya al</a><a class=\"btn btn-ghost\" href=\"/portfolio/\">Keyslərə bax</a></div>\n</div>\n</section>\n<section class=\"block\" style=\"padding-top:0\">\n<div class=\"wrap\"><div class=\"rows\" id=\"svc-rows\">{{svc-rows}}</div></div>\n</section>\n<section class=\"block\"><div class=\"wrap\">\n<div class=\"section-head\"><div class=\"stack\" style=\"gap:10px\"><p class=\"eyebrow\">Seçim</p><h2>Hansı xidmət sizə uyğundur?</h2></div></div>\n<div class=\"prose\" style=\"max-width:none\"><div class=\"table-wrap\"><table class=\"tbl-stack\">\n<thead><tr><th>Hazırkı vəziyyətiniz</th><th>Uyğun xidmət</th><th>Nəticə nə vaxt görünür?</th></tr></thead>\n<tbody>\n<tr><td data-label=\"Vəziyyət\">Sifarişlər Instagram və WhatsApp-dan gəlir, amma sayı azdır</td><td data-label=\"Uyğun xidmət\"><a href=\"/smm-xidmeti/\">SMM xidməti</a></td><td data-label=\"Nəticə nə vaxt görünür?\">Reklamda ilk müraciətlər adətən bir neçə günə gəlir</td></tr>\n<tr><td data-label=\"Vəziyyət\">İnsanlar məhsulunuzu Google-da axtarır, sizə tez müraciət lazımdır</td><td data-label=\"Uyğun xidmət\"><a href=\"/google-reklam-xidmeti/\">Google reklam xidməti</a></td><td data-label=\"Nəticə nə vaxt görünür?\">Reklam işə düşəndən sonra trafik dərhal başlayır</td></tr>\n<tr><td data-label=\"Vəziyyət\">Saytınız var, amma reklam dayananda müraciət də dayanır</td><td data-label=\"Uyğun xidmət\"><a href=\"/seo-xidmeti/\">SEO xidməti</a></td><td data-label=\"Nəticə nə vaxt görünür?\">Adətən 3-6 aya, rəqabətli sahələrdə daha gec</td></tr>\n<tr><td data-label=\"Vəziyyət\">Bir neçə kanalda reklam verirsiniz, hansının satış gətirdiyini bilmirsiniz</td><td data-label=\"Uyğun xidmət\"><a href=\"/reqemsal-marketinq-xidmeti/\">Rəqəmsal marketinq xidməti</a></td><td data-label=\"Nəticə nə vaxt görünür?\">Analitika qurulandan sonra kanalları müqayisə etmək olur</td></tr>\n</tbody>\n</table></div></div>\n</div></section>\n<section class=\"block\"><div class=\"wrap\">\n<div class=\"section-head\"><div class=\"stack\" style=\"gap:10px\"><p class=\"eyebrow\">Ətraflı</p><h2>Hər xidmət nə verir və kimə uyğundur?</h2></div></div>\n<div class=\"includes\">\n<div class=\"include\"><h3>SMM xidməti</h3><p>Sosial media strategiyası və kontent planı hazırlayır, Instagram, Facebook və TikTok reklamlarını idarə edirəm. Kampaniya məqsədə görə qurulur. Bu, mesaj, lead form, sayta trafik və ya satış ola bilər.</p><p>Sifarişi Direct və WhatsApp ilə qəbul edən, yeni məhsul tanıdan və yerli müştəri axtaran bizneslərə uyğundur.</p><p style=\"margin-top:10px\"><a href=\"/smm-xidmeti/\"><b>SMM xidməti haqqında ətraflı</b></a></p></div>\n<div class=\"include\"><h3>SEO xidməti</h3><p>Saytın texniki vəziyyətini yoxlayır, açar sözləri seçir, səhifələri optimallaşdırır və məzmun planı hazırlayıram. Məqsəd saytın Google-da və süni intellekt cavablarında reklamsız görünməsidir.</p><p>Saytı olan xidmət şirkətlərinə, klinikalara, tədris mərkəzlərinə və onlayn mağazalara uyğundur.</p><p style=\"margin-top:10px\"><a href=\"/seo-xidmeti/\"><b>SEO xidməti haqqında ətraflı</b></a></p></div>\n<div class=\"include\"><h3>Google reklam xidməti</h3><p>Axtarış, Display, Performance Max və YouTube kampaniyalarını qurur, zəng, form və WhatsApp müraciətlərini izləyirəm. Reklamınız məhsulu elə həmin an axtaran insana göstərilir.</p><p>Xidməti Google-da aktiv axtarılan və saytında sifariş və ya qeydiyyat forması olan şirkətlərə uyğundur.</p><p style=\"margin-top:10px\"><a href=\"/google-reklam-xidmeti/\"><b>Google reklam xidməti haqqında ətraflı</b></a></p></div>\n<div class=\"include\"><h3>Rəqəmsal marketinq xidməti</h3><p>Bütün kanalları bir strategiyada birləşdirir, büdcəni bölür və GA4, Meta Pixel və CRM ilə analitika sistemi qururam. Hər kanalın neçə müraciət və satış gətirdiyini bir hesabatda görürsünüz.</p><p>Bir neçə kanalda reklam verən, yeni məhsul çıxaran və ya daxili komandasına strateji dəstək axtaran şirkətlərə uyğundur.</p><p style=\"margin-top:10px\"><a href=\"/reqemsal-marketinq-xidmeti/\"><b>Rəqəmsal marketinq xidməti haqqında ətraflı</b></a></p></div>\n</div>\n</div></section>\n<section class=\"block\"><div class=\"wrap\">\n<div class=\"section-head\"><div class=\"stack\" style=\"gap:10px\"><p class=\"eyebrow\">İş prosesi</p><h2>Necə işləyirik</h2></div></div>\n<div class=\"steps\" id=\"svc-steps\">{{home-steps}}</div>\n</div></section>\n<section class=\"block\"><div class=\"wrap two-col\">\n<div class=\"stack\" style=\"gap:14px\"><h2>Qiymət nədən asılıdır?</h2><ul class=\"ticks\"><li>Seçilən xidmət və kanalların sayı</li><li>Kontentin istehsalının xidmətə daxil olub-olmaması</li><li>Reklam kampaniyalarının sayı və mürəkkəbliyi</li><li>Analitika və CRM inteqrasiyasına ehtiyac</li><li>İş formatı, yəni aylıq əməkdaşlıq və ya bir dəfəlik audit</li></ul><p class=\"muted\">Reklam büdcəsi xidmət haqqına daxil deyil, onu birbaşa Meta, Google və ya TikTok-a ödəyirsiniz.</p></div>\n<div class=\"stack\" style=\"gap:14px\"><h2>Başlamaq üçün nə lazımdır?</h2><ul class=\"ticks\"><li>Məhsul və ya xidmətiniz haqqında qısa məlumat</li><li>Əsas məqsəd, məsələn daha çox müraciət və ya satış</li><li>Sosial media səhifələrinizin və saytınızın linki</li><li>Əvvəl reklam vermisinizsə, reklam hesabına baxış icazəsi</li><li>Aylıq reklam üçün düşündüyünüz təxmini büdcə</li></ul><p class=\"muted\">Bunların hamısı hazır deyilsə, narahat olmayın. İlk zəngdə nəyin çatışmadığını birlikdə müəyyən edirik.</p></div>\n</div></section>\n<section class=\"block\"><div class=\"wrap\">\n<div class=\"section-head\"><div class=\"stack\" style=\"gap:10px\"><p class=\"eyebrow\">Nəticələr</p><h2>Gördüyüm işlərdən nümunələr</h2></div><a class=\"btn btn-ghost\" href=\"/portfolio/\">Bütün keyslər</a></div>\n<div class=\"cases\" id=\"svc-cases\">{{home-cases}}</div>\n</div></section>\n<section class=\"block\"><div class=\"wrap\">\n<div class=\"section-head\"><div class=\"stack\" style=\"gap:10px\"><p class=\"eyebrow\">Suallar</p><h2>Xidmətlər haqqında tez-tez verilən suallar</h2></div></div>\n<div class=\"faq\" id=\"svc-faq\">{{faq}}</div>\n</div></section>\n<section class=\"block\" style=\"padding-top:0;border-top:0\"><div class=\"wrap\"><div class=\"cta\">\n<div><h2>Hansı xidmətdən başlamalı olduğunuzu birlikdə müəyyən edək</h2><p>30 dəqiqəlik pulsuz zəngdə hazırkı vəziyyətinizə baxıb ilk addımları seçirik.</p></div>\n<a class=\"btn btn-primary\" href=\"/elaqe/\">Zəng təyin et</a>\n</div></div></section>",
    "focus_keyword": "",
-   "faq": [],
-   "data": {}
+   "faq": [
+    [
+     "Hansı xidmətdən başlamaq daha düzgündür?",
+     "Bu, müştərinizin sizi necə tapdığından asılıdır. Məhsulunuz Google-da axtarılırsa, Google reklamı və SEO daha uyğundur. İnsanlar məhsulu görəndə maraqlanırsa, SMM ilə başlamaq daha doğrudur. Pulsuz konsultasiyada sahənizə baxıb birini seçirik."
+    ],
+    [
+     "Bir neçə xidməti birlikdə almaq olar?",
+     "Bəli. SMM ilə Google reklamı və ya Google reklamı ilə SEO tez-tez birlikdə aparılır. Kiçik büdcədə isə bir kanalla başlayıb nəticə görəndən sonra ikincisini əlavə etməyi tövsiyə edirəm."
+    ],
+    [
+     "SMM xidməti ilə rəqəmsal marketinq xidməti arasında fərq nədir?",
+     "SMM xidməti yalnız sosial media hesablarını və reklamlarını əhatə edir. Rəqəmsal marketinq xidməti isə sosial media, Google reklamı, SEO və analitikanı ümumi strategiya və bir hesabat altında birləşdirir."
+    ],
+    [
+     "Xidmətlərin qiyməti nə qədərdir?",
+     "Hazır paket yoxdur, qiymət işin həcminə görə hesablanır. Kanalların sayı, kontent istehsalı, kampaniyaların mürəkkəbliyi və analitikaya ehtiyac qiymətə təsir edir. Konsultasiyadan sonra konkret təklif göndərirəm."
+    ],
+    [
+     "Nəticəni necə görəcəyəm?",
+     "Hər ay hansı kanalın neçə müraciət və satış gətirdiyini göstərən hesabat hazırlayıram. Rəqəmlərlə yanaşı nəyin yaxşı işlədiyini və növbəti ay nəyi dəyişəcəyimizi də sadə dildə izah edirəm."
+    ],
+    [
+     "Müəyyən nəticəyə zəmanət verirsiniz?",
+     "Xeyr. Satışın sayı qiymətdən, məhsuldan, cavab sürətindən və rəqabətdən də asılıdır, ona görə konkret rəqəmə zəmanət vermək düzgün olmaz. Bunun əvəzində hədəfi əvvəlcədən müəyyən edirik və gedişatı hər ay açıq rəqəmlərlə göstərirəm."
+    ]
+   ],
+   "data": {},
+   "update_once": "2026-12-28"
   },
   {
    "type": "page",
