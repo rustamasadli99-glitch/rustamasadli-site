@@ -3,6 +3,12 @@ import { listItems } from "./db.js";
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans:wght@400;500;600&display=swap">`;
 
+// Footer copyright year follows the current year in Baku (UTC+4).
+function footerYear(html) {
+  const year = new Date(Date.now() + 4 * 3600 * 1000).getUTCFullYear();
+  return html.replace(/(©|&copy;)(\s*)20\d\d/g, (m, sign, gap) => sign + gap + year);
+}
+
 export const abs = (s, url) => (!url ? "" : /^https?:\/\//.test(url) ? url : s.site_url.replace(/\/$/, "") + (url.startsWith("/") ? url : "/" + url));
 const logoSrc = (f) => (f.startsWith("/") || /^https?:/.test(f) ? f : `/logos/${f.replace(/\.png$/, ".webp")}`);
 
@@ -323,7 +329,7 @@ ${preview ? `<div style="position:sticky;top:0;z-index:99;background:#FFB020;col
 ${item.path === "/aletler/qr-kod-generator/" || status !== 200 ? "" : QR_BAR}
 ${s.header_html || ""}
 <main id="main">${main}</main>
-${s.footer_html || ""}
+${footerYear(s.footer_html || "")}
 <script src="/assets/site.js?v=8" defer></script>
 </body>
 </html>`;
